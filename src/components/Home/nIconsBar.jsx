@@ -10,21 +10,21 @@ import {
     JavascriptIcon, TypescriptIcon, DotEnvIcon, PythonIcon,
     ReactIcon, ReactRouterIcon, ReactQueryIcon, JqueryIcon,
     ExpoIcon, ExpressJsIcon, NodejsIcon, ViteJsIcon, NextJsIcon, NpmIcon, MotionJsIcon,
-    FirebaseIcon, MongodbIcon, PostgresqlIcon, MySqlIcon, SupabaseIcon,
+    FirebaseIcon, MongodbIcon, PostgresqlIcon, MySqlIcon, SupabaseIcon, ZustandIcon,
     GitIcon, GithubIcon,
     Html5Icon, Css3Icon, TailwindCssIcon, MarkdownIcon,
     BlenderIcon,
     GodotIcon,
     AxiosIcon,
-    UbuntuIcon
-} from "../../assets/icons.jsx"
+    UbuntuIcon, OpenAiIcon
+} from "../../assets/icons.jsx";
 
 // STYLING
 const tooltip_style = { 
     position: 'absolute',
     zIndex: '40',
-    backgroundColor: "rgb(0, 255, 30)", 
-    color: "#222", 
+    backgroundColor: "lime", 
+    color: "#000000", 
     borderRadius: '2px' }
 
 const icon_styling = 'min-w-20 w-28 min-h-20 h-24 hover:scale-110 drop-shadow-sm drop-shadow-sky-500'
@@ -32,33 +32,24 @@ const parent_container = 'z-20 relative flex flex-row w-screen mb-4 bg-black/0 w
 
 const fade_container = 'z-20 w-screen h-28 bg-linear-to-l from-midnight/0 via-midnight/0 to-midnight/0 pointer-events-none'
 
-const icons_array= [
-    'ubuntu', 'javascript', 'typescript', 'python', 'dotenv', 'node', 'npm', 'break',
-    'react', 'react_query', 'react_router', 'break2',
-    'expo', 'express', 'vite', 'next', 'motion', 'break3',
-    'postgres', 'mysql', 'firebase', 'mongodb', 'supabase', 'break4',
-    'git', 'github', 'break5',
-    'html', 'css', 'tailwind', 'break6',
-    'blender', 'breakend'
-]
-
+// remove dotenv, supabase
+// add zustand, indexedDB, openAI
 const icons_list = {
     'ubuntu':       { id: 'ubuntu',         name: 'UBUNTU',                 component: <UbuntuIcon className={icon_styling} />          },
     'javascript':   { id: 'javascript',     name: 'JAVASCRIPT',             component: <JavascriptIcon className={icon_styling}/>       },
     'typescript':   { id: 'typescript',     name: 'TYPESCRIPT',             component: <TypescriptIcon className={icon_styling}/>       },
     'python':       { id: 'python',         name: 'PYTHON',                 component: <PythonIcon className={icon_styling}/>           },
     'dotenv':       { id: 'dotenv',         name: 'DOTENV',                 component: <DotEnvIcon className={icon_styling}/>           },
-    'node':         { id: 'node',           name: 'NODE JS',                component: <NodejsIcon className={icon_styling}/>           },
     'npm':          { id: 'npm',            name: 'NPM',                    component: <NpmIcon className={icon_styling}/>              },
     'break':        { id: 'break'},
 
-    'react':        { id: 'react',          name: 'REACT/NATIVE',           component: <ReactIcon className={icon_styling}/>            },
+    'react':        { id: 'react',          name: 'REACT + REACT NATIVE',           component: <ReactIcon className={icon_styling}/>            },
     'react_query':  { id: 'react_query',    name: 'REACT QUERY',            component: <ReactQueryIcon className={icon_styling}/>       },
     'react_router': { id: 'react_router',   name: 'REACT ROUTER',           component: <ReactRouterIcon className={icon_styling}/>      },
-    'jQuery':       { id: 'jQuery',        name: 'jQuery',                 component: <JqueryIcon className={icon_styling}/>            },
-    'axios':        { id: 'axios',          name: 'AXIOS',                  component: <AxiosIcon className={icon_styling}/>            },
+    'jQuery':       { id: 'jQuery',         name: 'JQUERY',                 component: <JqueryIcon className={icon_styling}/>            },
     'break2':       { id: 'break2'},
 
+    'openai':       { id: 'openai',          name: 'OPENAI',                 component: <OpenAiIcon className={icon_styling} />         },
     'expo':         { id: 'expo',           name: 'EXPO/EXPO GO',           component: <ExpoIcon className={icon_styling}/>             },
     'express':      { id: 'express',        name: 'EXPRESS JS',             component: <ExpressJsIcon className={icon_styling}/>        },
     'vite':         { id: 'vite',           name: 'VITE JS',                component: <ViteJsIcon className={icon_styling}/>           },
@@ -66,11 +57,10 @@ const icons_list = {
     'motion':       { id: 'motion',         name: 'MOTION JS',              component: <MotionJsIcon className={icon_styling}/>         },
     'break3':       { id: 'break4'},
 
-    'postgres':     { id: 'postgres',       name: 'PostgreSQL',             component: <PostgresqlIcon className={icon_styling}/>       },
-    'mysql':        { id: 'mysql',          name: 'MySQL',                  component: <MySqlIcon className={icon_styling}/>            },
+    'postgres':     { id: 'postgres',       name: 'POSTGRESQL',             component: <PostgresqlIcon className={icon_styling}/>       },
+    'mysql':        { id: 'mysql',          name: 'MYSQL',                  component: <MySqlIcon className={icon_styling}/>            },
     'firebase':     { id: 'firebase',       name: 'FIREBASE',               component: <FirebaseIcon className={icon_styling}/>         },
-    'mongodb':      { id: 'mongodb',        name: 'MONGO DB',               component: <MongodbIcon className={icon_styling}/>          },
-    'supabase':     { id: 'supabase',       name: 'SUPABASE',               component: <SupabaseIcon  className={icon_styling} />       },
+    'mongodb':      { id: 'mongodb',        name: 'MONGODB',                component: <MongodbIcon className={icon_styling}/>          },
     'break4':       { id: 'break5'},
 
     'git':          { id: 'git',            name: 'GIT',                    component: <GitIcon className={icon_styling}/>              },
@@ -83,9 +73,8 @@ const icons_list = {
     'break6':       { id: 'break7'},
 
     'blender':      { id: 'blender',        name: 'BLENDER',                component: <BlenderIcon className={icon_styling}/>          },
-    'godot':        { id: 'godot',          name: 'GODOT',                  component: <GodotIcon className={icon_styling}/>            },
     'breakend':     { id: 'breakend' }
-}
+};
 
 function NIconsBar ({ activeElement, setActiveElement }) {
     const { playAnimations } = useContext(AppContext)
@@ -116,52 +105,65 @@ function NIconsBar ({ activeElement, setActiveElement }) {
 
 
     return (
-        <div className='w-screen h-24 overflow-hidden shadow-lg items-center justify-center'>
-            <div className={parent_container}>
-                
-                <div className={scroll_container}>
-                    { icons_array.map((icon) => { return ( 
-                    (icons_list[icon].id ? (icons_list[icon].id.includes('break') ? 
-                        <div id={icons_list[icon].id} key={icons_list[icon].id} className='w-16' /> :
-                        <div id={icons_list[icon].id} key={icons_list[icon].id} className='w-full h-full'
-                            onMouseEnter={(e) => {
-                                setActiveElement({...icons_list[icon], id:icons_list[icon].id+'_1'} )
-                                setMouseOver(true)
-                            } }
-                                
-                            onMouseLeave={(e) => { 
-                                setActiveElement(null)
-                                setMouseOver(false)
-                            }}
-                        >
-                            {icons_list[icon].component}
-                        </div>) : <></>)
-                    ) }) } 
-                </div>
+        <>
+            <div className='w-screen h-24 overflow-hidden shadow-lg items-center justify-center'>
+                <div className={parent_container}>
+                    
+                    <div className={scroll_container}>
+                        { Object.entries(icons_list).map(([id, icon]) => { return ( 
+                        id.includes('break') ? 
+                            <div id={id} key={id} className='w-16' /> :
+                            <div id={id} key={id} className='w-full h-full'
+                                data-tooltip-id='icon_bar_tooltip'
+                                data-tooltip-content={icon.name}
+                                onMouseEnter={(e) => {
+                                    setActiveElement({...icon, id:id +'_1'} )
+                                    setMouseOver(true)
+                                } }
+                                    
+                                onMouseLeave={(e) => { 
+                                    setActiveElement(null)
+                                    setMouseOver(false)
+                                }}
+                            >
+                                {icon.component}
+                            </div>
+                        ) }) } 
+                    </div>
 
-                <div className={scroll_container_2}>
-                    { icons_array.map((icon) => { return ( 
-                    icons_list[icon].id ? icons_list[icon].id.includes('break') ? 
-                        <div id={icons_list[icon].id} key={icons_list[icon].id} className='w-16' /> :
-                        <div id={icons_list[icon].id} key={icons_list[icon].id} className='w-full h-full'
-                            onMouseEnter={(e) => {
-                                setActiveElement({...icons_list[icon], id:icons_list[icon].id+'_2'} )
-                                setMouseOver(true)
-                            } }
-                                
-                            onMouseLeave={(e) => { 
-                                setActiveElement(null)
-                                setMouseOver(false)
-                            }}
-                        >
-                            {icons_list[icon].component}
-                        </div> : <></>
-                    ) }) } 
-                </div>
+                    <div className={scroll_container_2}>
+                        { Object.entries(icons_list).map(([id, icon]) => { return ( 
+                        id.includes('break') ? 
+                            <div id={id} key={id} className='w-16' /> :
+                            <div id={id} key={id} className='w-full h-full'
+                                data-tooltip-id='icon_bar_tooltip'
+                                data-tooltip-content={icon.name}
+                                onMouseEnter={(e) => {
+                                    setActiveElement({...icon, id:id +'_2'} )
+                                    setMouseOver(true)
+                                } }
+                                    
+                                onMouseLeave={(e) => { 
+                                    setActiveElement(null)
+                                    setMouseOver(false)
+                                }}
+                            >
+                                {icon.component}
+                            </div>
+                        ) }) } 
+                    </div>
 
-                <div className={fade_container} />
+                    <div className={fade_container} />
+                </div>
             </div>
-        </div>
+        
+            <ReactTooltip 
+                className='z-100 font-bold'
+                id={'icon_bar_tooltip'}
+                place={'bottom'}
+                style={tooltip_style}
+            />
+        </>
     )
 }
 

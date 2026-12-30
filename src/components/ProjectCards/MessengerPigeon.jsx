@@ -50,7 +50,7 @@ function MessengerPigeonFront () {
     )
 }
 
-const back_text = 'A lightweight mock social media site built on a RESTful API using PostgreSQL, express and axios. With full test driven development of the backend using Jest. Feed the Pigeon!'
+const back_text = 'A lightweight mock social media site built on a RESTful API using PostgreSQL, express and axios. With full test driven development of the backend using Jest.';
 
 function MessengerPigeonBack ({ flipped=false }) {
     return (

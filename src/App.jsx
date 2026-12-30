@@ -44,7 +44,6 @@ function App() {
   return (
     <div className='h-full'>
       <AppContext.Provider value={{ playAnimations, setPlayAnimations, getWindowSize }} >
-        <img src={bg} className='absolute top-0 brightness-80 contrast-120 saturate-100' />
         <TopNavBar isHomepage={page==='home'}/>
           <Routes>
             <Route path={"/"} element={<Home />} />

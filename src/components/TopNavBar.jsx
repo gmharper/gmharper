@@ -18,7 +18,7 @@ import { ContactHeading } from "./style"
 import crt_effect from "../assets/img/crt-effect.jpg"
 
 // STYLING
-let scanner_indicator = 'items-center content-center justify-center h-12 bg-linear-to-r from-fuchsia-500/80 to-violet-400 contrast-150 saturate-300 drop-shadow-xl drop-shadow-violet-500/40 rounded-xl border-4 border-double border-black px-2'
+let scanner_indicator = 'items-center content-center justify-center h-10 bg-linear-to-r from-fuchsia-500/80 to-violet-400 contrast-150 saturate-300 drop-shadow-xl drop-shadow-violet-500/40 rounded-xl border-4 border-double border-black px-2'
 
 const NameIndicator = ({ text="", playAnimations }) => {
     let textArray = text.split("")
@@ -67,16 +67,15 @@ function TopNavBar ({ isHomepage }) {
     const ref = useRef(null)
 
     return (
-        <div className='relative flex flex-row h-12 mx-2 sm:mx-8 mt-4 rounded-xs mb-4'>
-            <div className='rounded-sm bg-stone-100 shadow-md shadow-sky-200/40 p-1 mr-4'>
+        <div className='relative flex flex-row h-10 mx-2 sm:mx-8 my-4 rounded-xs items-center' >
+            <div className='flex w-8 h-8 rounded-sm bg-stone-100 shadow-md shadow-sky-200/40 p-[5px] mr-4'>
                 <Link to="/" className='content-center' >
-                    <HomeIcon className='p-1 text-black h-full hover:scale-115' />
+                    <HomeIcon className='text-black h-full hover:scale-115' />
                 </Link>
             </div>
 
-            <div className={'flex flex-row overflow-hidden crt ' +scanner_indicator} >
-                <NameIndicator text={getWindowSize()[0] <1024 ? "GEORGE HARPER | DEV" : "GEORGE HARPER | FULL-STACK DEVELOPER "} playAnimations={playAnimations}/>
-                {/* <img src={crt_effect} className='absolute scale-100 contrast-50 opacity-30'/> */}
+            <div className={'flex flex-row h-full overflow-hidden '} >
+                <NameIndicator text={getWindowSize()[0] <1024 ? "GEORGE HARPER | SOFTWARE DEV" : "GEORGE HARPER | FULL-STACK DEVELOPER "} playAnimations={playAnimations}/>
             </div>
 
             <div className='flex-1' />
@@ -84,6 +83,6 @@ function TopNavBar ({ isHomepage }) {
             <ContactHeading />
         </div>
     )
-}
+};
 
-export default TopNavBar
+export default TopNavBar;

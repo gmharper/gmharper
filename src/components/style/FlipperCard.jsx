@@ -3,8 +3,7 @@
 import { useRef, useState } from "react"
 import { motion, useInView } from "framer-motion"
 
-
-function FlipperCard ({ id, front, back, setFlipped }) {
+function FlipperCard ({ id, front, back, setFlipped, styling='w-100 h-100 ' }) {
     const [mouseOver, setMouseOver] = useState(false)
 
     let ref = useRef(null)
@@ -31,7 +30,7 @@ function FlipperCard ({ id, front, back, setFlipped }) {
             transition={{ duration: 1 }}
             id={id}>
             <div
-                className={`relative flex w-100 h-100 rounded-xl flippercard ${mouseOver ? 'flip' : ''}`} 
+                className={styling +`relative flex rounded-xl flippercard ${mouseOver ? 'flip' : ''}`} 
                 onClick={() => { if (mouseOver) return }}
             >
 

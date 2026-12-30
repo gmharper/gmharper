@@ -13,7 +13,7 @@ function UnfurlHeading ({ icon, text_closed, text_open, width_closed, width_open
     let textArray = text_open.split("")
 
     return (
-        <motion.div className='relative flex flex-row h-10 rounded-xs p-2 bg-stone-100'
+        <motion.div className='relative flex flex-row h-10 rounded-xs p-2 bg-stone-100 shadow-lg'
             onMouseEnter={() => {
                 setOpen(true) 
                 setOpened(true)}}

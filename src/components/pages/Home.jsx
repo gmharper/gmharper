@@ -13,8 +13,9 @@ import crt_effect from "../../assets/img/crt-effect.jpg"
 // COMPONENTS
 import NIconsBar from '../Home/nIconsBar'
 
-import { BoxLabel, FlipperCard, ProjectCard, UnfurlHeading } from '../style/index'
+import { BoxLabel, FlipperCard, ProjectCard, UnfurlHeading } from '../style/index';
 import { 
+    InvoFront, InvoBack,
     BrewReviewFront, BrewReviewBack,
     MessengerPigeonFront, MessengerPigeonBack,
     ChessFront, ChessBack,
@@ -23,7 +24,7 @@ import {
     OpenFLFront, OpenFLBack,
     FantasyFantasyFront, FantasyFantasyBack,
     CaptchaGalleryFront, CaptchaGalleryBack
- } from '../ProjectCards/index';
+} from '../ProjectCards/index';
 
 import { 
     ArrowTurnRightDownIcon,
@@ -32,7 +33,7 @@ import {
     ExclamationTriangleIcon,
     PlayCircleIcon,
     StopCircleIcon
- } from '@heroicons/react/24/solid'
+ } from '@heroicons/react/24/solid';
 
 // styling
 let styles = {
@@ -43,13 +44,14 @@ let styles = {
     iconIndicatorText: {
         color: 'white'
     },
-}
+};
 
 const scanner_indicator = 'items-center content-center justify-center min-w-60 w-60 h-12 bg-linear-to-r from-lime-600/90 to-lime-500/90 contrast-200 saturate-300 backdrop-invert drop-shadow-xl drop-shadow-green-500/40 rounded-xl border-4 border-double border-black'
 const scanner_style = 'z-50 absolute -translate-y-2 h-28 w-28 content-center bg-green-500/30 contrast-200 saturate-300 backdrop-invert drop-shadow-xl drop-shadow-lime-500/60 border-8 border-double border-green-700 rounded-xl pointer-events-none'
 
 // PROJECT CARDS
 const project_cards = [
+    { id: 'invo', hasBeenFlipped: false },
     { id: 'brew_review', hasBeenFlipped: false },
     { id: 'messenger_pigeon', hasBeenFlipped: false },
     { id: 'chess', hasBeenFlipped: false },
@@ -82,12 +84,11 @@ function Home () {
         const scroll = scrollHeight - scrollTop - clientHeight
 
         setProjectScroll(scrollTop)
-    }
-
+    };
 
     useEffect(() => {
         setHalfWindow((window.innerWidth)/2)
-    }, [project_cards, window.innerWidth])
+    }, [project_cards, window.innerWidth]);
 
     return (
         <motion.div id={'home_parent'} className='relative flex flex-col items-center'
@@ -98,15 +99,15 @@ function Home () {
             {/* <img src={bg} className='-z-10 absolute top-0 brightness-50 scale-100'/> */}
 
             <NIconsBar activeElement={activeElement} setActiveElement={setActiveElement} />
-            <div className={'overflow-hidden ' +scanner_style} >
+            {/* <div className={'overflow-hidden ' +scanner_style} >
                 <img src={crt_effect} className='absolute scale-330 contrast-50 opacity-50'/>
-            </div>
+            </div> */}
 
             <div className='flex flex-row w-screen px-6 xl:px-16 my-3 invisible sm:visible'>
                 <UnfurlHeading 
                     icon={<ArrowTrendingUpIcon 
                         className='size-6 text-black'/>} 
-                    text_closed={'SUPER TECH STACK'} 
+                    text_closed={'TECH STACK'} 
                     text_open={'A LIST OF TECHNOLOGIES USED ON MY PROJECTS'} 
                     width_closed={300} 
                     width_open={450}
@@ -115,7 +116,7 @@ function Home () {
                 <div className='flex-1'/>
             </div>
 
-            { getWindowSize()[0] < 1536 ?
+            {/* { getWindowSize()[0] < 1536 ?
                 <div className={'absolute flex flex-row top-26 sm:right-5 overflow-hidden ' +scanner_indicator} >
                     <p style={{ color: 'white' }} className={'text-2xl font-dot_matrix content-center ' +(playAnimations && 'animate-text-pulsate')}>{activeElement ? activeElement.name : ''}</p>
                     <img src={crt_effect} className='absolute scale-100 contrast-50 opacity-40'/>
@@ -125,11 +126,9 @@ function Home () {
                     <p style={{ color: 'white' }} className={'text-2xl font-dot_matrix content-center ' +(playAnimations && 'animate-text-pulsate')} >{activeElement ? activeElement.name : ''}</p>
                     <img src={crt_effect} className='absolute scale-100 contrast-50 opacity-40'/>
                 </div>
-            }
+            } */}
 
             <div id={'home_projects_heading'} className='flex flex-col justify-center items-center'>
-                
-                
                 <motion.div 
                     className='flex flex-col -mr-8 bg-white/90 h-165 overflow-x-none overflow-y-scroll overscroll-contain rounded-xl overflow-hidden'
                     onScroll={(e) => {handleScroll(e)}}
@@ -152,6 +151,7 @@ function Home () {
                         </div>
 
                         <div className='flex-1' />
+                    { (getWindowSize()[0] > 1080) &&
                         <motion.div className='flex flex-row w-32 h-8 bg-yellow-200 saturate-300 rounded-md items-center content-center px-3 animate-grow'
                             initial={{ width: 150}}
                             animate={{ width: warningNoteOpen? 900 : 150}}
@@ -173,9 +173,17 @@ function Home () {
                             <div className='flex-1' />
                             <ExclamationTriangleIcon className='h-6 text-black'/>
                         </motion.div>
+                    }
                     </div>
 
-                    <div className='grid place-items-center px-12 gap-x-20 gap-y-15 grid-cols-1 md:grid-cols-2 xl:grid-cols-3 mb-32 '>
+                    <div className='grid place-items-center px-12 gap-x-10 gap-y-10 grid-cols-1 md:grid-cols-2 xl:grid-cols-3 mb-32 '>
+                        <FlipperCard
+                            id={'invo'}
+                            setFlipped={setProjects} 
+                            front={ <InvoFront flipped={projects[0].hasBeenFlipped}/> }
+                            back={ <InvoBack flipped={projects[0].hasBeenFlipped} /> }
+                        />
+                        
                         <FlipperCard
                             id={'brew_review'}
                             setFlipped={setProjects} 
@@ -198,38 +206,17 @@ function Home () {
                         />
 
                         <FlipperCard
-                            id={'xPointer'}
-                            setFlipped={setProjects}  
-                            front={ <XPointerFront flipped={projects[3].hasBeenFlipped} /> } 
-                            back={ <XPointerBack flipped={projects[3].hasBeenFlipped} /> } 
-                        />
-
-                        <FlipperCard
                             id={'openFL'}
                             setFlipped={setProjects}  
                             front={ <OpenFLFront flipped={projects[4].hasBeenFlipped} /> } 
                             back={ <OpenFLBack flipped={projects[4].hasBeenFlipped} /> } 
                         />
-
-                        {/* <FlipperCard
-                            id={'fantasy_fantasy'}
-                            setFlipped={setProjects}  
-                            front={ <FantasyFantasyFront flipped={projects[6].hasBeenFlipped} /> } 
-                            back={ <FantasyFantasyBack flipped={projects[6].hasBeenFlipped} /> } 
-                        /> */}
-
-                        {/* <FlipperCard
-                            id={'go'} 
-                            setFlipped={setProjects}  
-                            front={ <GoFront flipped={projects[5].hasBeenFlipped} /> } 
-                            back={ <GoBack flipped={projects[5].hasBeenFlipped} /> } 
-                        /> */}
                         
                         <FlipperCard 
-                            id={'captchas'} 
+                            id={'fantasy_fantasy'} 
                             setFlipped={setProjects}
-                            front={ <CaptchaGalleryFront flipped={projects[6].hasBeenFlipped} /> } 
-                            back={ <CaptchaGalleryBack flipped={projects[6].hasBeenFlipped} /> } 
+                            front={ <FantasyFantasyFront flipped={projects[6].hasBeenFlipped} /> } 
+                            back={ <FantasyFantasyBack flipped={projects[6].hasBeenFlipped} /> } 
                         />
                     </div>    
 
@@ -255,7 +242,7 @@ function Home () {
                             <p className='text-white font-pixel_operator'>are used under free CC 4.0 license</p>
                             
                         </div>
-                        <p className='w-full h-full font-bold bg-zinc-900/90 py-1 content-center'>Email: georgemichaelharper@gmail.com | Phone: 07834738781</p>
+                        <p className='text-xs w-full h-full font-bold bg-zinc-900/90 py-1 content-center'>Email: georgemichaelharper@gmail.com | Phone: 07834738781</p>
                     </div>
                 </motion.div>
             </div>

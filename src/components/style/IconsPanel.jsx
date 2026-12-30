@@ -5,7 +5,7 @@ const tooltip_style = {
     backgroundColor: 'lime',
     color: 'black',
     font: 'bold'
-}
+};
 
 const icon_style = 'flex w-14 h-14 bg-radial from-zinc-800 to-zinc-900 outline-1 outline-zinc-800 rounded-full p-1 hover:shadow-md shadow-white items-center justify-center'
 

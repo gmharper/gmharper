@@ -12,7 +12,9 @@ import linkedIn_logo from '../../assets/img/linkedIn-logo.png'
 
 import { UFOIcon } from "../../assets/icons.jsx"
 
-import UFO from "../../assets/img/tabler-ufo-icon.svg"
+import UFO from "../../assets/img/tabler-ufo-icon.svg";
+
+const iconStyling = 'flex ';
 
 // COMPONENTS
 import { ArrowTurnDownRightIcon, ChevronLeftIcon, ChevronRightIcon, EnvelopeIcon, PhoneIcon } from "@heroicons/react/24/solid"
@@ -36,11 +38,11 @@ function ContactHeading () {
 
     const Icons = () => {
         return (
-            <div className='flex flex-row'>
+            <div className='flex flex-row h-full'>
                 <OpenMail 
                     children={
-                        <div className='flex hover:scale-110 mr-2 w-12 h-12 text-white bg-red-500 rounded-full overflow-hidden p-1'>
-                            <EnvelopeIcon className='w-full h-full text-white'/>
+                        <div className='flex w-8 h-8 hover:scale-110 mr-2 text-white bg-red-500 rounded-full overflow-hidden p-1'>
+                            <EnvelopeIcon className={iconStyling +'text-white'} />
                         </div>
                     }
                 />
@@ -51,8 +53,8 @@ function ContactHeading () {
                     target='_blank'
                     rel='noopener noreferrer'
                 >
-                    <div className='flex hover:scale-110 mr-2 w-12 h-12 text-white'>           
-                        <img src={github_logo} className=''/>
+                    <div className='flex w-8 h-8 hover:scale-110 mr-2 text-white'>           
+                        <img src={github_logo} className={iconStyling}/>
                     </div>
                 </a>
 
@@ -62,8 +64,8 @@ function ContactHeading () {
                     target='_blank'
                     rel='noopener noreferrer'
                 >
-                    <div className='flex hover:scale-110 w-12 h-12 aspect-1/1 rounded-full bg-white overflow-hidden'>           
-                        <img src={linkedIn_logo} className=''/>
+                    <div className='flex w-8 h-8 hover:scale-110 aspect-1/1 rounded-full bg-white overflow-hidden'>           
+                        <img src={linkedIn_logo} className={iconStyling} />
                     </div>
                 </a>
             </div>
@@ -78,34 +80,13 @@ function ContactHeading () {
                         <img src={UFO} className='h-6'/>
                         <p className='font-bold text-sm text-black whitespace-nowrap overflow-hidden ml-1'>{open && 'MAKE CONTACT'}</p>
                     </div>
-
-                    <div className='flex flex-row w-full'>
-                        <div className='flex-1' />
-                        <ArrowTurnDownRightIcon className='w-6 font-bold text-black' />
-                    </div>
                 </div>
-
-                {/* <div className='flex flex-col mr-2' >
-                    <div className='flex flex-row items-center'>
-                        <EnvelopeIcon className='w-4 h-full text-black mr-1' />
-                        <p className='font-bold text-left text-black'>
-                            georgemichaelharper@gmail.com
-                        </p>
-                    </div>
-
-                    <div className='flex flex-row items-center'>
-                        <PhoneIcon className='w-4 h-full text-black mr-1' />
-                        <p className='font-bold text-left text-black' >
-                            07834738781
-                        </p>
-                    </div>
-                </div> */}
             </div>
         )
     }
 
     return (
-        <div className='absolute z-20 -top-1 right-0 flex flex-row h-14 rounded-xs p-1 bg-white'
+        <div className='absolute z-20 -top-1 right-0 flex flex-row h-10 rounded-xs p-1 bg-white'
             onMouseLeave={() => {
                 setOpen(false)
             }}

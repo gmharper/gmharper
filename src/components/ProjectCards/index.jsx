@@ -1,4 +1,4 @@
-
+import { InvoFront, InvoBack } from "./Invo";
 import { BrewReviewFront, BrewReviewBack } from "./BrewReview";
 import { MessengerPigeonFront, MessengerPigeonBack } from "./MessengerPigeon";
 import { ChessFront, ChessBack } from "./Chess";
@@ -9,6 +9,7 @@ import { FantasyFantasyFront, FantasyFantasyBack } from "./FantasyFantasy";
 import { CaptchaGalleryFront, CaptchaGalleryBack } from "./CaptchaGallery"
 
 export { 
+    InvoFront, InvoBack,
     BrewReviewFront, BrewReviewBack,
     MessengerPigeonFront, MessengerPigeonBack,
     ChessFront, ChessBack,
