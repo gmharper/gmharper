@@ -1,37 +1,47 @@
+" use client"
+
 // IMPORTS
 import { Link } from 'react-router'
+import { motion } from 'framer-motion'
 
-import github_logo from '../../assets/icons/github-mark.png'
-import linkedIn_logo from '../../assets/icons/LI-In-Bug.png'
+import github_logo from '../../assets/img/github-mark.svg'
+import linkedIn_logo from '../../assets/img/linkedIn-logo.png'
 
-function PersonCard ({ person }) {
+function PersonCard ({ person, delay=0.5 }) {
     return (
-        <div className='flex flex-row bg-stone-100 p-1 rounded-sm mb-2 h-16 w-120'>
-            <h2 className='text-left font-bold text-black'>{person.name}</h2>
+        <motion.div className='flex flex-row bg-white p-1 h-10 w-90'
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: delay }}
+        >
+            <p className='text-xl text-left font-bold font-pixel_operator text-black content-center px-2'>{person.name}</p>
 
             <div className='flex-1' />
 
             <div className='flex flex-row justify-end'>
-                <Link to={person.linkedIn} className='flex'>
+                <a href={person.github} 
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='flex mr-1'>
                     <div
-                        className='flex hover:scale-105'
-                    >           
-                        <img src={linkedIn_logo} className='h-full'/>
-                    </div>
-                </Link>
-
-                <div className='w-10'></div>
-
-                <Link to={person.github} className='flex'>
-                    <div
-                        className='flex bg-blue-400/0 hover:scale-105 h-full'
+                        className='flex bg-blue-400/0 hover:scale-105 h-full rounded-full overflow-hidden'
                     >           
                         <img src={github_logo} className='h-full'/>
                     </div>
-                </Link>
+                </a>
 
+                <a href={person.linkedIn} 
+                    target='_blank'
+                    rel='noopener noreferrer' 
+                    className='flex'>
+                    <div
+                        className='flex hover:scale-105 rounded-full overflow-hidden'
+                    >           
+                        <img src={linkedIn_logo} className='h-full'/>
+                    </div>
+                </a>
             </div>
-        </div>    
+        </motion.div>    
     )
     
 }

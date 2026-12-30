@@ -8,14 +8,15 @@ import App, { AppContext } from '../../App.jsx'
 
 import { 
     JavascriptIcon, TypescriptIcon, DotEnvIcon, PythonIcon,
-    ReactIcon, ReactRouterIcon, ReactQueryIcon,
+    ReactIcon, ReactRouterIcon, ReactQueryIcon, JqueryIcon,
     ExpoIcon, ExpressJsIcon, NodejsIcon, ViteJsIcon, NextJsIcon, NpmIcon, MotionJsIcon,
     FirebaseIcon, MongodbIcon, PostgresqlIcon, MySqlIcon, SupabaseIcon,
     GitIcon, GithubIcon,
     Html5Icon, Css3Icon, TailwindCssIcon, MarkdownIcon,
     BlenderIcon,
     GodotIcon,
-    AxiosIcon
+    AxiosIcon,
+    UbuntuIcon
 } from "../../assets/icons.jsx"
 
 // STYLING
@@ -26,23 +27,23 @@ const tooltip_style = {
     color: "#222", 
     borderRadius: '2px' }
 
-const icon_styling = 'min-w-20 w-28 min-h-20 h-28 hover:scale-110 drop-shadow-sm drop-shadow-sky-500'
-const parent_container = 'relative flex flex-row w-screen mb-4 whitespace-nowrap'
-const scroll_container = 'absolute flex flex-row w-fit animate-scrolling '
-const scroll_container_2 = scroll_container+' translate-x-full delay-45'
-const fade_container = 'z-20 w-screen h-28 bg-linear-to-l from-midnight via-midnight/0 to-midnight pointer-events-none'
+const icon_styling = 'min-w-20 w-28 min-h-20 h-24 hover:scale-110 drop-shadow-sm drop-shadow-sky-500'
+const parent_container = 'z-20 relative flex flex-row w-screen mb-4 bg-black/0 whitespace-nowrap crt'
+
+const fade_container = 'z-20 w-screen h-28 bg-linear-to-l from-midnight/0 via-midnight/0 to-midnight/0 pointer-events-none'
 
 const icons_array= [
-    'javascript', 'typescript', 'python', 'dotenv', 'node', 'npm', 'break',
+    'ubuntu', 'javascript', 'typescript', 'python', 'dotenv', 'node', 'npm', 'break',
     'react', 'react_query', 'react_router', 'break2',
     'expo', 'express', 'vite', 'next', 'motion', 'break3',
     'postgres', 'mysql', 'firebase', 'mongodb', 'supabase', 'break4',
     'git', 'github', 'break5',
-    'html', 'css', 'tailwind', 'markdown', 'break6',
+    'html', 'css', 'tailwind', 'break6',
     'blender', 'breakend'
 ]
 
 const icons_list = {
+    'ubuntu':       { id: 'ubuntu',         name: 'UBUNTU',                 component: <UbuntuIcon className={icon_styling} />          },
     'javascript':   { id: 'javascript',     name: 'JAVASCRIPT',             component: <JavascriptIcon className={icon_styling}/>       },
     'typescript':   { id: 'typescript',     name: 'TYPESCRIPT',             component: <TypescriptIcon className={icon_styling}/>       },
     'python':       { id: 'python',         name: 'PYTHON',                 component: <PythonIcon className={icon_styling}/>           },
@@ -54,6 +55,7 @@ const icons_list = {
     'react':        { id: 'react',          name: 'REACT/NATIVE',           component: <ReactIcon className={icon_styling}/>            },
     'react_query':  { id: 'react_query',    name: 'REACT QUERY',            component: <ReactQueryIcon className={icon_styling}/>       },
     'react_router': { id: 'react_router',   name: 'REACT ROUTER',           component: <ReactRouterIcon className={icon_styling}/>      },
+    'jQuery':       { id: 'jQuery',        name: 'jQuery',                 component: <JqueryIcon className={icon_styling}/>            },
     'axios':        { id: 'axios',          name: 'AXIOS',                  component: <AxiosIcon className={icon_styling}/>            },
     'break2':       { id: 'break2'},
 
@@ -78,7 +80,6 @@ const icons_list = {
     'html':         { id: 'html',           name: 'HTML',                   component: <Html5Icon className={icon_styling}/>            },
     'css':          { id: 'css',            name: 'CSS',                    component: <Css3Icon className={icon_styling}/>             },
     'tailwind':     { id: 'tailwind',       name: 'TAILWIND CSS',           component: <TailwindCssIcon className={icon_styling}/>      },
-    'markdown':     { id: 'markdown',       name: 'MARKDOWN',               component: <MarkdownIcon className={icon_styling}/>         },
     'break6':       { id: 'break7'},
 
     'blender':      { id: 'blender',        name: 'BLENDER',                component: <BlenderIcon className={icon_styling}/>          },
@@ -87,6 +88,11 @@ const icons_list = {
 }
 
 function NIconsBar ({ activeElement, setActiveElement }) {
+    const { playAnimations } = useContext(AppContext)
+
+    let scroll_container = 'absolute flex flex-row ' + (playAnimations && 'animate-scrolling ')
+    let scroll_container_2 = scroll_container+' translate-x-full delay-45'
+
     const [mousePos, setMousePos] = useState({ x: 0, y: 0})
     const [timer, setTimer] = useState(0)
     const [mouseOver, setMouseOver] = useState(false)
@@ -100,7 +106,7 @@ function NIconsBar ({ activeElement, setActiveElement }) {
             setTimer(timer+1);
         }, 200);
 
-        getId = document.elementsFromPoint(window.innerWidth/2, 200)
+        getId = document.elementsFromPoint(window.innerWidth/2, 170)
 
         if (getId && getId[1].id && !mouseOver) setActiveElement({...icons_list[getId[1].id]})
 
@@ -110,7 +116,7 @@ function NIconsBar ({ activeElement, setActiveElement }) {
 
 
     return (
-        <div className='w-screen h-28 overflow-hidden shadow-lg items-center justify-center'>
+        <div className='w-screen h-24 overflow-hidden shadow-lg items-center justify-center'>
             <div className={parent_container}>
                 
                 <div className={scroll_container}>

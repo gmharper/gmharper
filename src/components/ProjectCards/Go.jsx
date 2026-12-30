@@ -1,6 +1,6 @@
 
 // COMPONENTS
-import { BoxLabel, IconsPanel, InfoTextPanel, ProjectCard } from "../style/index"
+import { BoxLabel, IconsPanel, InfoTextPanel, ProjectCard, ViewPage } from "../style/index"
 import { JavascriptIcon, ReactIcon, MotionJsIcon, FirebaseIcon, TailwindCssIcon, GithubIcon } from "../../assets/icons"
 import { Link } from "react-router"
 
@@ -18,9 +18,13 @@ const icons_2 = [
     { id: 'firebase', name: 'FIREBASE', component: <FirebaseIcon className={icon_styling}/> },
     { id: 'spacer'},
     { id: 'github', name: 'GITHUB REPO', component: 
-        <Link to={'https://github.com/gmharper/'} className=''>
+        <a 
+            target='_blank'
+            rel='noopener noreferrer'
+            href={'https://github.com/gmharper/gameboard_template'} className=''>
             <GithubIcon className={icon_styling}/>
-        </Link> }
+        </a> 
+    }
 ]
 
 function GoFront () {
@@ -29,13 +33,15 @@ function GoFront () {
         face={'front'}
         children={
             <div className='w-full h-full bg-stone-100'>
-                <div className='absolute bottom-5 right-5'>
-                    <BoxLabel colour='bg-lime-400' text={'MODE:GO'} />
+                <div className='z-20 absolute bottom-5 right-5'>
+                    <BoxLabel colour='bg-lime-300 saturate-400 ' text={'MODE:GO'} />
                 </div>
             </div>
         } />
     )
 }
+
+const back_text = ''
 
 function GoBack ({ flipped=false }) {
     return (
@@ -43,16 +49,18 @@ function GoBack ({ flipped=false }) {
         face={'back'}    
         children={
             <div className='flex flex-row w-full h-full p-4'>
-                <div className='flex flex-col'>
-                    <InfoTextPanel text={'Hello Hello'} styling={'flex w-60 h-60 p-3 bg-zinc-300 rounded-lg'} hasBeenFlipped={flipped} />
+                <div className='flex flex-col gap-2'>
+                    <InfoTextPanel text={back_text} styling={''} hasBeenFlipped={flipped} />
+
+                    <ViewPage type='anchor' to={"/brewreview"} />
                 </div>
 
                 <div className='flex-1' />
 
                 <IconsPanel icons_1={icons_1} icons_2={icons_2}/>
 
-                <div className='absolute bottom-5 left-5'>
-                    <BoxLabel colour='bg-lime-400' text={'MODE:GO'} />
+                <div className='z-20 absolute bottom-5 left-5'>
+                    <BoxLabel colour='bg-lime-300 saturate-400 ' text={'MODE:GO'} />
                 </div>
             </div>
         } />
